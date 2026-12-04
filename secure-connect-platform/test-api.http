@@ -1,0 +1,73 @@
+
+### Test server
+GET http://localhost:5000
+
+### User signup
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Mohit",
+  "email": "mohit@example.com",
+  "password": "Mohit@123"
+}
+
+### User login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "mohit@example.com",
+  "password": "Mohit@123"
+}
+
+
+### Access without token (should fail)
+GET http://localhost:5000/api/protected
+
+
+### Access with token (should succeed)
+GET http://localhost:5000/api/protected
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjA5MGMzMWJjNWY1NmMxOGU3YzdhZmQiLCJyb2xlIjoidXNlciIsImlhdCI6MTc5NTc1NTI3OCwiZXhwIjoxNzk1NzU4ODc4fQ.eoO8KZaBnOitP0iJG8GdHWiGNuVsoTS1OfsJ2SKKlFo
+
+
+### CREATE NOTE
+POST http://localhost:5000/api/notes
+Authorization: Bearer YOUR_ACTUAL_TOKEN
+Content-Type: application/json
+
+{
+  "title": "My First Secure Note",
+  "content": "This note is private and belongs to my account."
+}
+
+
+### GET ALL NOTES
+GET http://localhost:5000/api/notes
+Authorization: Bearer YOUR_ACTUAL_TOKEN
+
+
+### UPDATE NOTE
+PUT http://localhost:5000/api/notes/PASTE_NOTE_ID
+Authorization: Bearer YOUR_ACTUAL_TOKEN
+Content-Type: application/json
+
+{
+  "title": "Updated Secure Note",
+  "content": "This is my updated note."
+}
+
+
+### DELETE NOTE
+DELETE http://localhost:5000/api/notes/PASTE_NOTE_ID
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjA5MGMzMWJjNWY1NmMxOGU3YzdhZmQiLCJyb2xlIjoidXNlciIsImlhdCI6MTc5NTc1NTI3OCwiZXhwIjoxNzk1NzU4ODc4fQ.eoO8KZaBnOitP0iJG8GdHWiGNuVsoTS1OfsJ2SKKlFo
+
+
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "testuser@example.com",
+  "password": "Test@123"
+}
