@@ -46,6 +46,7 @@ export default function EventDetails() {
   }, [id]);
 
   // Handle booking
+
   const handleBooking = async () => {
     if (!user) {
       navigate("/login");
@@ -68,7 +69,6 @@ export default function EventDetails() {
 
       const booking = response.data.booking;
 
-      // Save booking information
       sessionStorage.setItem(
         "pendingBooking",
         JSON.stringify({
@@ -79,15 +79,7 @@ export default function EventDetails() {
         })
       );
 
-      // Update available tickets
-      const updatedEvent = await api.get(`/events/${id}`);
-
-      setEvent(updatedEvent.data.event || updatedEvent.data);
-
-      // Display booking confirmation
-      setBookingCreated(booking);
-      setShowBooking(false);
-      setQuantity(1);
+      navigate(`/booking/${booking.bookingId}`);
 
     } catch (err) {
       setBookingError(
