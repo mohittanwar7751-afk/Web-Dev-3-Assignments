@@ -24,7 +24,11 @@ export default function Register() {
 
     try {
       const user = await register(form);
-      navigate(user.role === "organizer" ? "/dashboard" : "/events");
+      navigate(
+        user.role === "organizer" || user.role === "admin"
+          ? "/organizer/dashboard"
+          : "/events"
+      );
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed.");
     } finally {

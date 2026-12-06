@@ -22,7 +22,11 @@ export default function Login() {
 
     try {
       const user = await login(form.email, form.password);
-      navigate(user.role === "organizer" ? "/dashboard" : "/events");
+      navigate(
+        user.role === "organizer" || user.role === "admin"
+          ? "/organizer/dashboard"
+          : "/events"
+      );
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Please try again.");
     } finally {
