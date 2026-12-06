@@ -1,0 +1,16 @@
+EVENTIFY – PROJECT DEPLOYMENT LINKS
+
+1. Live Website (Frontend – Vercel)
+https://web-dev-3-assignments-seven.vercel.app
+
+2. Backend API (Render)
+https://eventify-backend-v6pk.onrender.com/api/events
+
+3. GitHub Repository
+https://github.com/mohittanwar7751-afk/Web-Dev-3-Assignments.git
+
+4. Database
+MongoDB Atlas – Eventify database
+Cluster: EventifyCluster
+
+Note: Database credentials and JWT_SECRET are stored securely in environment variables. Never share them publicly.
